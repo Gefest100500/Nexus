@@ -1,0 +1,29 @@
+# Зависимости
+node_modules/
+
+# Сборка
+out/
+dist/
+build/
+
+# Логи
+*.log
+
+# Electron: 265 МБ, скачивается отдельно
+electron/
+electron-*.zip
+
+# Личные данные (создаются при работе)
+trips.json
+config.json
+notify.json
+
+# ОС
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python (если в проекте появятся утилиты)
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карта</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #222226;
+    overflow: hidden;
+  }
+  #map {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #9a9aa0;
+    font: 13px "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var addr = (params.get('addr') || '').trim();
+
+  if (!addr) {
+    document.body.innerHTML = '<div class="msg">Адрес не указан</div>';
+    return;
+  }
+
+  // Яндекс.Карты: виджет поиска по адресу, без API-ключа
+  var q = encodeURIComponent(addr);
+  var src = 'https://yandex.ru/map-widget/v1/?text=' + q +
+            '&mode=search&z=16&lang=ru_RU';
+
+  var iframe = document.createElement('iframe');
+  iframe.id = 'map';
+  iframe.src = src;
+  iframe.allow = 'geolocation';
+  iframe.setAttribute('frameborder', '0');
+  iframe.setAttribute('allowfullscreen', 'true');
+
+  iframe.onerror = function () {
+    document.body.innerHTML =
+      '<div class="msg">Карта недоступна (нет сети)</div>';
+  };
+
+  document.body.innerHTML = '';
+  document.body.appendChild(iframe);
+})();
+</script>
+</body>
+</html>
